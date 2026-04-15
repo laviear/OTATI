@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地下偶像OTA十六型人格测试</title>
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --bg2: #ede6d8;
+      --card: #ffffff;
+      --card2: #faf6ee;
+      --accent: #c8860a;
+      --accent2: #e06c00;
+      --text: #1e1610;
+      --text2: #6b5535;
+      --text3: #a08060;
+      --border: #e0d4bc;
+      --selected: #c8860a;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ───── 通用容器 ───── */
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      animation: fadeIn .3s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ───── 封面页 ───── */
+    #screen-intro {
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    .intro-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    .intro-title {
+      font-size: clamp(28px, 7vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .intro-title span {
+      color: var(--accent);
+    }
+
+    .intro-sub {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .intro-types {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .intro-type-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .intro-type-chip strong {
+      display: block;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .dim-table {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+
+    .dim-table h3 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--text3);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .dim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .dim-row:last-child { border-bottom: none; }
+
+    .dim-label {
+      color: var(--text2);
+      font-size: 12px;
+      width: 60px;
+    }
+
+    .dim-a {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .dim-vs {
+      color: var(--text3);
+      font-size: 11px;
+      padding: 0 8px;
+    }
+
+    .dim-b {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ───── 按钮 ───── */
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 16px 48px;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--accent2);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--text2);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 32px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--text2);
+      color: var(--text);
+    }
+
+    /* ───── 测试页 ───── */
+    #screen-quiz {}
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .quiz-progress-text {
+      font-size: 12px;
+      color: var(--text3);
+      letter-spacing: 1px;
+    }
+
+    .quiz-progress-bar-wrap {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: 99px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width .25s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px 24px;
+      margin-bottom: 16px;
+    }
+
+    .question-dim-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      padding: 3px 10px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text2);
+      line-height: 1.55;
+      transition: border-color .16s, background .16s, color .16s;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent2);
+      color: var(--text);
+      background: var(--card2);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: rgba(200,134,10,0.08);
+      color: var(--text);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 99px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text3);
+      transition: background .16s, border-color .16s, color .16s;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .option-text { flex: 1; }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .quiz-nav .btn-primary:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ───── 结果页 ───── */
+    #screen-result {
+      padding-top: 40px;
+    }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .result-code {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--text3);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .result-codename {
+      font-size: clamp(32px, 8vw, 56px);
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .result-name-zh {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .result-type-code {
+      font-size: 12px;
+      color: var(--text3);
+      letter-spacing: 2px;
+    }
+
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .result-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text2);
+    }
+
+    .result-dims {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .result-dim-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--text2);
+    }
+
+    .result-dim-chip strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* ───── 人格插图 ───── */
+    .result-illustration {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .result-illustration svg {
+      filter: drop-shadow(0 6px 16px rgba(200,134,10,0.18));
+      border-radius: 50%;
+    }
+
+    /* ───── 装饰 ───── */
+    .noise-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    .glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,134,10,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      top: -150px;
+      left: -150px;
+    }
+
+    @media (max-width: 480px) {
+      .intro-types { grid-template-columns: repeat(2, 1fr); }
+      .result-dims { grid-template-columns: 1fr; }
+      .quiz-nav { flex-direction: column; gap: 10px; }
+      .quiz-nav .btn-primary, .quiz-nav .btn-secondary { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise-bg"></div>
+  <div class="glow"></div>
+
+  <!-- ══════════ 封面页 ══════════ -->
+  <div id="screen-intro" class="screen active">
+    <h1 class="intro-title">OTA<span>十六型</span><br>人格测试</h1>
+    <p class="intro-sub">你是嘎比还是清醒？单推还是DD？<br>11道题，测出你在地下偶像圈的真实形态。</p>
+    <button class="btn-primary" onclick="startQuiz()">开始测试</button>
+  </div>
+
+  <!-- ══════════ 测试页 ══════════ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <span class="quiz-progress-text" id="progress-text">1 / 11</span>
+      <div class="quiz-progress-bar-wrap">
+        <div class="quiz-progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+      <span class="quiz-progress-text" id="progress-pct">0%</span>
+    </div>
+
+    <div class="question-card">
+      <div class="question-dim-badge" id="q-dim-badge">推法</div>
+      <div class="question-text" id="q-text"></div>
+    </div>
+
+    <div class="options-list" id="options-list"></div>
+
+    <div class="quiz-nav">
+      <button class="btn-secondary" id="btn-prev" onclick="prevQuestion()">← 上一题</button>
+      <button class="btn-primary" id="btn-next" onclick="nextQuestion()" disabled>下一题 →</button>
+    </div>
+  </div>
+
+  <!-- ══════════ 结果页 ══════════ -->
+  <div id="screen-result" class="screen">
+    <div class="result-illustration" id="r-illustration"></div>
+
+    <div class="result-header">
+      <div class="result-code" id="r-type-code">SQRG</div>
+      <div class="result-codename" id="r-codename">SHEDIFF</div>
+      <div class="result-name-zh" id="r-name-zh">她不一样</div>
+    </div>
+
+    <div class="result-dims" id="r-dims"></div>
+
+    <div class="result-card">
+      <p class="result-desc" id="r-desc"></p>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn-primary" onclick="restartQuiz()">再测一次</button>
+      <button class="btn-secondary" onclick="goHome()">返回首页</button>
+    </div>
+  </div>
+
+  <script>
+    // ══════════ 数据 ══════════
+
+    const QUESTIONS = [
+      {
+        dim: '推法 S/D',
+        text: '今天拼盘，台上换了个你没见过的团，你的反应？',
+        options: [
+          { text: '站在原地等，表情管理中，内心OS：你们唱完了吗', score: { S: 1 } },
+          { text: '哇这个也好看——掏出手机，搜索，关注，加推，用时47秒', score: { D: 1 } },
+        ]
+      },
+      {
+        dim: '推法 S/D',
+        text: '朋友问"你最推谁"，你的回答？',
+        options: [
+          { text: '名字脱口而出，声音比回答"吃了吗"还快', score: { S: 1 } },
+          { text: '深吸一口气，开始报名字，说了四十秒还没说完', score: { D: 1 } },
+        ]
+      },
+      {
+        dim: '现场 Q/Z',
+        text: '演出开始前一小时，你在哪？',
+        options: [
+          { text: '已经在场馆门口猛猛排队了，还帮同担看了两个包', score: { Q: 1 } },
+          { text: '还没出门，反正到时候在安静区大概看看就行', score: { Z: 1 } },
+        ]
+      },
+      {
+        dim: '现场 Q/Z',
+        text: '最推的成员出来solo，你会？',
+        options: [
+          { text: 'MIX你来带，马赛到天上下不来，撑着前排的朋友们准备马上起飞', score: { Q: 1 } },
+          { text: '一动不动，目不转睛，旁边的人以为你灵魂出窍了', score: { Z: 1 } },
+        ]
+      },
+      {
+        dim: '现场 Q/Z',
+        text: '旁边一个厄介把OTA艺挥成了孔雀开屏，你会？',
+        options: [
+          { text: '侧身，上步，用你的存在物理解决问题', score: { Q: 1 } },
+          { text: '默默往旁边挪半步，在心里诅咒了他一下，继续看', score: { Z: 1 } },
+        ]
+      },
+      {
+        dim: '课金 R/K',
+        text: '走进特典会，你的第一个动作是？',
+        options: [
+          { text: '问多少张可以关门，等不限券再回来', score: { R: 1 } },
+          { text: '看了一眼价格，买了一张，感觉已经很支持了', score: { K: 1 } },
+        ]
+      },
+      {
+        dim: '课金 R/K',
+        text: '集章活动差三个章换手写信，需要再买三张切，你会？',
+        options: [
+          { text: '买。废话。手写信。', score: { R: 1 } },
+          { text: '算了，三张切的钱够我吃三天（但你站在那里犹豫了很久）', score: { K: 1 } },
+        ]
+      },
+      {
+        dim: '嘎比 G/X',
+        text: '切聊时她说"你每次都来，我记得你"，你当晚？',
+        options: [
+          { text: '躺在床上盯着天花板，把这句话拆成八个部分逐一分析，凌晨三点得出结论：她是认真的', score: { G: 1 } },
+          { text: '心情不错，回家吃了个宵夜，睡了', score: { X: 1 } },
+        ]
+      },
+      {
+        dim: '嘎比 G/X',
+        text: '她发了条动态"今天好开心🌸"，你第一反应是？',
+        options: [
+          { text: '因为今天见到我了（确信）', score: { G: 1 } },
+          { text: '可能是吃了好吃的，或者发薪日，跟我没关系', score: { X: 1 } },
+        ]
+      },
+      {
+        dim: '嘎比 G/X',
+        text: '出了特典会，旁边的ota说"她刚才对我说你是我最重要的OTA"，你？',
+        options: [
+          { text: '礼貌点头，内心：她对你说的和对我说的，语气是不一样的', score: { G: 1 } },
+          { text: '哦，她今天对应状态很好，给她记一个神对应', score: { X: 1 } },
+        ]
+      },
+      {
+        dim: '嘎比 G/X',
+        text: '有人说"你花了这么多钱，她连你姓什么都不知道"，你的感想？',
+        options: [
+          { text: '她知道的，她叫过我的名字，你没在场你不懂', score: { G: 1 } },
+          { text: '对，这是切聊，不是相亲，正常', score: { X: 1 } },
+        ]
+      },
+    ];
+
+    const TYPES = {
+      SQRG: {
+        codename: 'SHEDIFF',
+        nameZh: '她不一样',
+        dims: ['S 单推', 'Q 前排管理', 'R 大券', 'G 嘎比'],
+        desc: '她切聊时说"你今天真的好帅"，你当晚失眠了。不是因为激动，是因为你在反复回忆她说这句话时眼神的角度、语气的停顿、嘴角上扬的弧度——和她对别人说话时不一样，你确定。你买了大券，冲了前排，切了十张，每一张你都感觉到了一种心照不宣。回家路上你刷到她发的动态："今天好开心🌸"，你知道这条是发给你的。'
+      },
+      SQRX: {
+        codename: 'FXCKBOY',
+        nameZh: '单推玩少（你确定自己不嘎？）',
+        dims: ['S 单推', 'Q 前排管理', 'R 大券', 'X 清醒'],
+        desc: '你不嘎。你很清醒。你只是买了大券、冲了前排、切了十五张，这些都是正常消费，理性支持，没有任何感情成分。她今天说"想见你们"你没有心跳加速，只是手速比脑子快了一点点，券已经买了。回家把今天的直拍回放看了两小时，纯粹是为了复盘站位。你不嘎，你只是——她值得。'
+      },
+      SQKG: {
+        codename: 'POOR',
+        nameZh: '纯情穷逼男大',
+        dims: ['S 单推', 'Q 前排管理', 'K 打卡', 'G 嘎比'],
+        desc: '你是真爱，但你是穷的那种真爱。每场必到，前排必冲，精神股东一枚——只是买不起大券。打卡够钱的时候打一张，不够的时候在特典区门口站着等散场，看着别人一叠一叠往里递券，你在心里默默计算这个月生活费还剩多少。她今天朝前排挥了一下手，你觉得是朝你的。这就够了。'
+      },
+      SQKX: {
+        codename: 'AOJIAO',
+        nameZh: '嘴硬暖男',
+        dims: ['S 单推', 'Q 前排管理', 'K 打卡', 'X 清醒'],
+        desc: '你不嘎，不乱花钱，单推，前排，一切都很克制——但你记得她第一次公演穿的什么颜色，记得她哪首歌会在第二段副歌前深吸一口气，记得她上次切聊时说最近有点累。你从不说爱，你只是每场都在，每次都在最近的地方，打卡的时候永远提前想好今天问她什么。被问到喜不喜欢她，你说："还行吧。"但手机壳里的切比你的回答更诚实。'
+      },
+      SZRG: {
+        codename: 'DADDY',
+        nameZh: '金主爸爸',
+        dims: ['S 单推', 'Z 地藏', 'R 大券', 'G 嘎比'],
+        desc: '你不在前排。你在角落，靠墙站，帽子压低，看起来像在等人。但特典会的券你买了最多，物贩的限定你全拿了，集章活动你一个人顶了半张表。你不需要被看见，你只需要她过得好。散场的时候你第一个走，没有人知道你是谁，但偶像公司的账目上有一个数字，那个数字有你很大一部分。嘎不嘎？嘎。但你嘎得很安静。'
+      },
+      SZRX: {
+        codename: 'LAOTOU',
+        nameZh: '特典老头',
+        dims: ['S 单推', 'Z 地藏', 'R 大券', 'X 清醒'],
+        desc: '你见过这个团最开始的样子。你见过她们在十个人的场子里唱歌，见过物贩只摆了一张桌子，见过她们自己搬道具自己收场。现在人多了，场子大了，新规们挤在前排喊得震天响。你还是靠墙站，还是买大券，但你不急，你看过太多团起起落落，你知道这行的水深。切聊的时候她叫出了你的名字，你只是点点头说："今天舞台也很棒。"她愣了一秒，然后笑了。这个场面你已经见过很多次了。'
+      },
+      SZKG: {
+        codename: 'LMAO',
+        nameZh: '阿Q本Q',
+        dims: ['S 单推', 'Z 地藏', 'K 打卡', 'G 嘎比'],
+        desc: '你没买大券。你买不起，也不想买。但你每场都来，每次都占好位置，每次散场都是最后一个走。切聊区你从来不进去，就在外面看着，看她和别人聊，看她笑，看她接过别人递来的一叠券。你告诉自己：不切才是真爱，用钱换来的感情不纯粹。她今天在舞台上朝你这个方向看了一眼，你记了一整晚。钱是没有的，精神是富足的。'
+      },
+      SZKX: {
+        codename: 'NOBODY',
+        nameZh: '纯路人',
+        dims: ['S 单推', 'Z 地藏', 'K 打卡', 'X 清醒'],
+        desc: '你在最后排。你看完整场，你记得每首歌的顺序，你注意到第三首她差点踩错位置，你知道今天的音响比上次好。散场你第一个走，没买周边，没进特典，没跟任何人说话。有人在出口碰到你问：你是哪个的粉？你想了一秒，说："就来看看。"这已经是你第十七次来看看了。'
+      },
+      DQRG: {
+        codename: 'VVIP',
+        nameZh: '圈内知名凯子',
+        dims: ['D DD', 'Q 前排管理', 'R 大券', 'G 嘎比'],
+        desc: '你没有最推的那个，但你有最近在推的那个，和上个月在推的那个，和上上个月的那个。每个团的物贩你都扫过，每个特典会你都进去过，每个场子里都有人认识你，不是因为你话多，是因为你券多。你记不清自己买过多少切，但各家偶像的手机里都有你的脸。圈内没有人不认识你，大家叫你——哦，就是那个凯子。你欣然接受。'
+      },
+      DQRX: {
+        codename: 'JIUCAI',
+        nameZh: '超优质韭菜',
+        dims: ['D DD', 'Q 前排管理', 'R 大券', 'X 清醒'],
+        desc: '你知道自己是韭菜。你研究过这个行业的商业模式，你清楚每张切的成本，你明白"想见你们"是话术，你看穿了集章活动的消费陷阱。然后你买了大券，进了特典，打了几十个xox，顺手把限定周边也带走了。有人说你被割了，你说："我知道，但这把镰刀很好看。"韭菜也有韭菜的尊严，你割得明白，割得体面，割得比任何人都有品位。'
+      },
+      DQKG: {
+        codename: 'DANCER',
+        nameZh: '广场舞队长',
+        dims: ['D DD', 'Q 前排管理', 'K 打卡', 'G 嘎比'],
+        desc: '你不是任何人的单推，但你是每个现场最活跃的那个。MIX你全带，开圈都是你，哪首歌打什么call你比新规熟。这周A团，下周B团，大后天还有个新团首演你已经买票了。没有人比你更懂现场氛围，也没有人比你更不在乎台上是谁。音乐一响你就到位，散场你最后走，至于你到底是谁的ota？你不在乎，你是舞池的冠军。'
+      },
+      DQKX: {
+        codename: 'STAGE',
+        nameZh: '舞台派',
+        dims: ['D DD', 'Q 前排管理', 'K 打卡', 'X 清醒'],
+        desc: '你来看演出，不是来追偶像的。你注意舞台灯光、编舞质量、音响调音、走位设计，你能说出今天哪首歌的队形比上次合理，哪个成员的表现有进步。你不买大券，不进特典，不打call，不腕芸——你鼓掌，认真的那种。有人问你最推谁，你说："整体发挥还不错。"旁边的ota看你的眼神像在看外星人。但每场你都在，一场没落过。'
+      },
+      DZRG: {
+        codename: 'DONATE',
+        nameZh: '地偶慈善家',
+        dims: ['D DD', 'Z 地藏', 'R 大券', 'G 嘎比'],
+        desc: '你也不知道自己最推谁，但你知道你给A团买过限定，给B团投过选举，给C团的集章活动凑过数，上个月还帮一个刚出道的新团把物贩清了一半。你不是因为喜欢，你是因为看见了就觉得应该支持。圈子里的人遇到困难第一个想到你，新团首演没人去你去，罚坐要发生你先买券。你是地下偶像圈的基础设施，没有你很多团早就撑不下去了，但你自己从来没想过这件事。'
+      },
+      DZRX: {
+        codename: 'SCAM',
+        nameZh: '多线大冤种',
+        dims: ['D DD', 'Z 地藏', 'R 大券', 'X 清醒'],
+        desc: '你很清醒，但你有个致命弱点——你心软。A团的某个成员切聊时说最近压力很大，你买了大券。B团首演没什么人去，你看着罚坐的画面默默冲了进去。C团发了一条"好想让更多人认识我们"，你当晚帮她们转了一圈还顺手买了周边。你不是嘎比，你只是每次都刚好在她们最需要钱的时候看到了她们的眼睛。五个团都觉得你是自己人，你的钱包觉得自己是公益项目。'
+      },
+      DZKG: {
+        codename: 'CHILL',
+        nameZh: '我有自己的节奏',
+        dims: ['D DD', 'Z 地藏', 'K 打卡', 'G 嘎比'],
+        desc: '你关注了很多团，你有自己的判断，你知道哪个团在上升期，哪个团快撑不住了，哪场拼盘值得去，哪场去了后悔。但你不急，你按自己的节奏来。想去就去，不想去就不去，不买大券，不集章，不被任何活动deadline催着走。圈子里的人问你最近在推谁，你说："最近在观望。"你已经观望了两年了。'
+      },
+      DZKX: {
+        codename: 'WHO?',
+        nameZh: '局外人',
+        dims: ['D DD', 'Z 地藏', 'K 打卡', 'X 清醒'],
+        desc: '你看过很多场，你知道这个圈子的所有规则，你能看出哪个团有潜力，哪场演出在走下坡，哪个成员三个月后要毕业。你不买券，不打call，不加任何应援群。偶尔有人在现场认出你，问你是哪个团的ota，你笑了笑没回答。你不属于任何一个团，也不属于这个圈子——但你每场都在，站在最角落，看着这一切，像一个研究濒危物种的学者。你在局里，但你不在局里。'
+      },
+    };
+
+    // ══════════ 状态 ══════════
+    let currentQ = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+
+    // ══════════ 逻辑 ══════════
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentQ];
+      const total = QUESTIONS.length;
+
+      document.getElementById('progress-text').textContent = `${currentQ + 1} / ${total}`;
+      const pct = Math.round((currentQ / total) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-pct').textContent = pct + '%';
+
+      document.getElementById('q-dim-badge').textContent = q.dim;
+      document.getElementById('q-text').textContent = q.text;
+
+      const list = document.getElementById('options-list');
+      list.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn' + (answers[currentQ] === i ? ' selected' : '');
+        btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + i)}</span><span class="option-text">${opt.text}</span>`;
+        btn.onclick = () => selectOption(i);
+        list.appendChild(btn);
+      });
+
+      document.getElementById('btn-next').disabled = answers[currentQ] === null;
+      document.getElementById('btn-prev').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+
+      const isLast = currentQ === total - 1;
+      document.getElementById('btn-next').textContent = isLast ? '查看结果 →' : '下一题 →';
+    }
+
+    function selectOption(i) {
+      answers[currentQ] = i;
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        b.classList.toggle('selected', idx === i);
+      });
+      document.getElementById('btn-next').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (answers[currentQ] === null) return;
+      if (currentQ < QUESTIONS.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        renderQuestion();
+      }
+    }
+
+    function calcType() {
+      const scores = { S: 0, D: 0, Q: 0, Z: 0, R: 0, K: 0, G: 0, X: 0 };
+      answers.forEach((ans, qi) => {
+        if (ans === null) return;
+        const opt = QUESTIONS[qi].options[ans];
+        Object.entries(opt.score).forEach(([k, v]) => { scores[k] += v; });
+      });
+      const s = scores.S >= scores.D ? 'S' : 'D';
+      const q = scores.Q >= scores.Z ? 'Q' : 'Z';
+      const r = scores.R >= scores.K ? 'R' : 'K';
+      const g = scores.G >= scores.X ? 'G' : 'X';
+      return s + q + r + g;
+    }
+
+    function showResult() {
+      const typeCode = calcType();
+      const type = TYPES[typeCode];
+
+      document.getElementById('r-type-code').textContent = typeCode;
+      document.getElementById('r-codename').textContent = type.codename;
+      document.getElementById('r-name-zh').textContent = type.nameZh;
+      document.getElementById('r-desc').textContent = type.desc;
+
+      document.getElementById('r-illustration').innerHTML = getIllustration(typeCode);
+
+      const dimsEl = document.getElementById('r-dims');
+      dimsEl.innerHTML = '';
+      const dimLabels = ['推法', '现场', '课金', '嘎比'];
+      type.dims.forEach((dim, i) => {
+        const chip = document.createElement('div');
+        chip.className = 'result-dim-chip';
+        chip.innerHTML = `<strong>${dim}</strong>${dimLabels[i]}`;
+        dimsEl.appendChild(chip);
+      });
+
+      showScreen('screen-result');
+    }
+
+    function restartQuiz() { startQuiz(); }
+    function goHome() { showScreen('screen-intro'); }
+
+    // ══════════ 人格插图 SVG ══════════
+    // 基于原图风格：圆脸+黑框眼镜+乱发+偶像T恤的男生，根据人格加不同道具/表情
+
+    const ILLUSTRATIONS = {
+      // ── 单推系列 ──
+      SQRG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#6b8dd6"/>
+        <!-- 偶像T恤 print -->
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <!-- 脖子 -->
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <!-- 头 -->
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <!-- 头发 -->
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <!-- 乱发刘海 -->
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <!-- 眼镜框 -->
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <!-- 眼睛 -->
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 害羞腮红 -->
+        <ellipse cx="57" cy="92" rx="9" ry="6" fill="#ffb3c1" opacity="0.6"/>
+        <ellipse cx="103" cy="92" rx="9" ry="6" fill="#ffb3c1" opacity="0.6"/>
+        <!-- 嘴：傻笑 -->
+        <path d="M70,95 Q80,103 90,95" fill="none" stroke="#c0776a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 左手 举着一张切チェキ -->
+        <rect x="20" y="55" width="30" height="24" rx="3" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+        <ellipse cx="35" cy="64" rx="9" ry="9" fill="#ffb3c6"/>
+        <ellipse cx="35" cy="64" rx="5" ry="5" fill="#ff8fab"/>
+        <text x="22" y="77" font-size="5" fill="#aaa" font-family="sans-serif">チェキ</text>
+        <!-- 手 -->
+        <ellipse cx="35" cy="50" rx="8" ry="8" fill="#f5c5a3"/>
+        <!-- 右手 举着超多色荧光棒 -->
+        <rect x="110" y="72" width="6" height="26" rx="3" fill="#ff6b6b"/>
+        <rect x="120" y="66" width="6" height="26" rx="3" fill="#ffd93d"/>
+        <rect x="130" y="72" width="6" height="26" rx="3" fill="#6bcb77"/>
+        <rect x="140" y="68" width="6" height="26" rx="3" fill="#c77dff"/>
+        <!-- 手 -->
+        <ellipse cx="125" cy="65" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 内心小爱心 -->
+        <text x="70" y="48" font-size="18" fill="#ff6b9d" opacity="0.85">♥</text>
+      </svg>`,
+
+      SQRX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#4a7fa5"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <!-- 头 -->
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <!-- 眼镜 -->
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 一侧扬眉——"我没嘎" -->
+        <path d="M60,71 Q67,67 76,70" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M82,70 Q89,68 98,71" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 嘴：抿嘴 -->
+        <path d="M72,95 Q80,98 88,95" fill="none" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 右手：大券一叠 -->
+        <rect x="108" y="82" width="28" height="18" rx="3" fill="#ffe066" stroke="#f0c000" stroke-width="1.5"/>
+        <rect x="110" y="80" width="28" height="18" rx="3" fill="#fff" stroke="#f0c000" stroke-width="1.5"/>
+        <rect x="112" y="78" width="28" height="18" rx="3" fill="#ffe066" stroke="#f0c000" stroke-width="1.5"/>
+        <text x="116" y="91" font-size="7" fill="#c8860a" font-family="sans-serif" font-weight="bold">大券</text>
+        <ellipse cx="118" cy="76" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 左手：手指比划"我不嘎" -->
+        <ellipse cx="42" cy="78" rx="10" ry="8" fill="#f5c5a3"/>
+        <rect x="34" y="64" width="6" height="18" rx="3" fill="#f5c5a3"/>
+        <rect x="42" y="62" width="6" height="18" rx="3" fill="#f5c5a3"/>
+        <!-- 内心泡泡 -->
+        <ellipse cx="108" cy="50" rx="22" ry="14" fill="white" stroke="#e0d4bc" stroke-width="1.5"/>
+        <text x="96" y="55" font-size="8.5" fill="#c8860a" font-family="sans-serif" font-weight="bold">不嘎的</text>
+        <polygon points="94,58 88,66 100,62" fill="white" stroke="#e0d4bc" stroke-width="1"/>
+      </svg>`,
+
+      SQKG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 旧衣服颜色 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#8b8b8b"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <!-- 头 -->
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 泪眼 -->
+        <ellipse cx="57" cy="92" rx="9" ry="6" fill="#aad4ff" opacity="0.5"/>
+        <ellipse cx="103" cy="92" rx="9" ry="6" fill="#aad4ff" opacity="0.5"/>
+        <!-- 嘴：哭笑 -->
+        <path d="M70,95 Q80,103 90,95" fill="none" stroke="#c0776a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 空钱包 -->
+        <ellipse cx="35" cy="95" rx="18" ry="14" fill="#c8860a" opacity="0.9"/>
+        <ellipse cx="35" cy="95" rx="12" ry="9" fill="#b07000"/>
+        <text x="28" y="99" font-size="12" fill="#fff" font-family="sans-serif">空</text>
+        <ellipse cx="35" cy="80" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 右手：一张打卡票 -->
+        <rect x="108" y="82" width="34" height="22" rx="3" fill="#fff" stroke="#e0d4bc" stroke-width="1.5"/>
+        <rect x="112" y="86" width="26" height="4" rx="2" fill="#e0d4bc"/>
+        <rect x="112" y="92" width="18" height="4" rx="2" fill="#e0d4bc"/>
+        <text x="113" y="102" font-size="5.5" fill="#aaa" font-family="sans-serif">×1</text>
+        <ellipse cx="116" cy="80" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 汗水 -->
+        <text x="96" y="48" font-size="14" fill="#4a9eff" opacity="0.7">💧</text>
+      </svg>`,
+
+      SQKX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#5d7a5f"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="67" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="91" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：抿嘴（嘴硬） -->
+        <line x1="71" y1="96" x2="89" y2="96" stroke="#c0776a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 手机壳里的切 -->
+        <rect x="108" y="75" width="26" height="38" rx="4" fill="#222"/>
+        <rect x="110" y="78" width="22" height="28" rx="2" fill="#333"/>
+        <ellipse cx="121" cy="92" rx="8" ry="8" fill="#ff8fab"/>
+        <ellipse cx="121" cy="92" rx="5" ry="5" fill="#ffb3c6"/>
+        <ellipse cx="118" cy="78" rx="3" ry="3" fill="#555"/>
+        <!-- 手 -->
+        <ellipse cx="116" cy="73" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 左臂交叉 -->
+        <path d="M46,110 Q55,100 65,108" fill="none" stroke="#f5c5a3" stroke-width="10" stroke-linecap="round"/>
+        <!-- 思考泡泡 -->
+        <ellipse cx="48" cy="62" rx="20" ry="12" fill="white" stroke="#e0d4bc" stroke-width="1.5"/>
+        <text x="34" y="67" font-size="7.5" fill="#6b5535" font-family="sans-serif">还行吧</text>
+        <circle cx="54" cy="74" r="2.5" fill="white" stroke="#e0d4bc" stroke-width="1"/>
+        <circle cx="59" cy="78" r="1.8" fill="white" stroke="#e0d4bc" stroke-width="1"/>
+      </svg>`,
+
+      // ── 土豪单推系列 ──
+      SZRG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 深色外套 -->
+        <ellipse cx="80" cy="130" rx="36" ry="24" fill="#2c2c3e"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <!-- 墨镜 -->
+        <rect x="56" y="74" width="20" height="14" rx="6" fill="#1a1a2e" stroke="#555" stroke-width="1.5"/>
+        <rect x="80" y="74" width="20" height="14" rx="6" fill="#1a1a2e" stroke="#555" stroke-width="1.5"/>
+        <line x1="76" y1="81" x2="80" y2="81" stroke="#555" stroke-width="2"/>
+        <!-- 嘴：微微上扬 -->
+        <path d="M72,95 Q80,101 88,95" fill="none" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 帽子 压低 -->
+        <rect x="50" y="47" width="60" height="14" rx="4" fill="#111"/>
+        <rect x="44" y="56" width="72" height="5" rx="2" fill="#222"/>
+        <!-- 右手：厚厚一叠现金 -->
+        <rect x="108" y="80" width="34" height="24" rx="3" fill="#85c17e"/>
+        <rect x="110" y="77" width="34" height="24" rx="3" fill="#a8d8a0"/>
+        <rect x="112" y="74" width="34" height="24" rx="3" fill="#c8e6c4"/>
+        <text x="118" y="90" font-size="10" fill="#2d7a2d" font-family="sans-serif" font-weight="bold">￥￥￥</text>
+        <ellipse cx="118" cy="72" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 左手：悄悄递券 -->
+        <rect x="22" y="88" width="28" height="18" rx="3" fill="#ffe066" stroke="#f0c000" stroke-width="1.5" opacity="0.8"/>
+        <text x="26" y="101" font-size="7" fill="#c8860a" font-family="sans-serif" font-weight="bold">大券</text>
+        <ellipse cx="36" cy="87" rx="9" ry="7" fill="#f5c5a3"/>
+        <!-- 金色皇冠小图标 -->
+        <text x="66" y="48" font-size="16" opacity="0.9">👑</text>
+      </svg>`,
+
+      SZRX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 老年人格纹 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#7b8fa6"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <!-- 头发 - 略有白发 -->
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#2d2d2d"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#2d2d2d"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#2d2d2d"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+        <!-- 老花眼镜 圆框 -->
+        <circle cx="68" cy="81" r="9" fill="none" stroke="#888" stroke-width="2"/>
+        <circle cx="92" cy="81" r="9" fill="none" stroke="#888" stroke-width="2"/>
+        <line x1="77" y1="81" x2="83" y2="81" stroke="#888" stroke-width="1.5"/>
+        <line x1="50" y1="81" x2="59" y2="81" stroke="#888" stroke-width="1.5"/>
+        <line x1="101" y1="81" x2="110" y2="81" stroke="#888" stroke-width="1.5"/>
+        <ellipse cx="68" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="92" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="82" rx="3" ry="3" fill="#2d2d2d"/>
+        <ellipse cx="92" cy="82" rx="3" ry="3" fill="#2d2d2d"/>
+        <!-- 皱纹 -->
+        <path d="M58,73 Q62,70 66,72" fill="none" stroke="#d4a07a" stroke-width="1"/>
+        <path d="M94,72 Q98,70 102,73" fill="none" stroke="#d4a07a" stroke-width="1"/>
+        <!-- 嘴：淡定微笑 -->
+        <path d="M71,95 Q80,100 89,95" fill="none" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 左手：大券 随意夹着 -->
+        <rect x="18" y="86" width="28" height="18" rx="3" fill="#ffe066" stroke="#f0c000" stroke-width="1.5"/>
+        <text x="22" y="99" font-size="7" fill="#c8860a" font-family="sans-serif" font-weight="bold">大券</text>
+        <ellipse cx="32" cy="84" rx="9" ry="7" fill="#f5c5a3"/>
+        <!-- 右手：点头手势 -->
+        <ellipse cx="120" cy="95" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 语言泡泡 -->
+        <ellipse cx="118" cy="58" rx="28" ry="14" fill="white" stroke="#e0d4bc" stroke-width="1.5"/>
+        <text x="97" y="62" font-size="7.5" fill="#6b5535" font-family="sans-serif">今天也不错</text>
+        <polygon points="100,70 95,78 110,73" fill="white" stroke="#e0d4bc" stroke-width="1"/>
+      </svg>`,
+
+      SZKG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#4a5568"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <!-- 眼睛旋转——懵逼 -->
+        <text x="63" y="85" font-size="8" fill="#1a1a1a">@</text>
+        <text x="87" y="85" font-size="8" fill="#1a1a1a">@</text>
+        <!-- 嘴：大开口哭笑 -->
+        <path d="M68,96 Q80,106 92,96" fill="#f5a0a0" stroke="#c0776a" stroke-width="2"/>
+        <!-- 外围小爱心群 -->
+        <text x="22" y="58" font-size="13" fill="#ff6b9d" opacity="0.5">♥</text>
+        <text x="115" y="52" font-size="10" fill="#ff6b9d" opacity="0.6">♥</text>
+        <text x="30" y="110" font-size="9" fill="#ff6b9d" opacity="0.4">♥</text>
+        <!-- 没有券但有爱心在身上 -->
+        <text x="66" y="48" font-size="14">😭</text>
+        <!-- 口袋掏空 -->
+        <ellipse cx="62" cy="117" rx="7" ry="5" fill="#e0d4bc"/>
+        <ellipse cx="98" cy="117" rx="7" ry="5" fill="#e0d4bc"/>
+      </svg>`,
+
+      SZKX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 普通灰色 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#9e9e9e"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ccc"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：一字线，面无表情 -->
+        <line x1="72" y1="95" x2="88" y2="95" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 两手插兜 -->
+        <path d="M48,115 Q55,105 64,110" fill="none" stroke="#f5c5a3" stroke-width="9" stroke-linecap="round"/>
+        <path d="M112,115 Q105,105 96,110" fill="none" stroke="#f5c5a3" stroke-width="9" stroke-linecap="round"/>
+        <!-- 问号 -->
+        <text x="64" y="49" font-size="22" fill="#c0c0c0" opacity="0.8">?</text>
+      </svg>`,
+
+      // ── DD前排系列 ──
+      DQRG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#8b3a8b"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：大笑 -->
+        <path d="M67,94 Q80,107 93,94" fill="#f5a0a0" stroke="#c0776a" stroke-width="2"/>
+        <!-- 周围多个颜色的荧光棒散落 -->
+        <rect x="18" y="60" width="5" height="22" rx="2.5" fill="#ff6b6b" transform="rotate(-20,20,70)"/>
+        <rect x="30" y="48" width="5" height="22" rx="2.5" fill="#ffd93d" transform="rotate(10,32,58)"/>
+        <rect x="125" y="58" width="5" height="22" rx="2.5" fill="#6bcb77" transform="rotate(20,127,68)"/>
+        <rect x="138" y="48" width="5" height="22" rx="2.5" fill="#c77dff" transform="rotate(-15,140,58)"/>
+        <!-- 头顶 "VIP" -->
+        <rect x="62" y="36" width="36" height="16" rx="4" fill="#c8860a"/>
+        <text x="66" y="49" font-size="10" fill="#fff" font-family="sans-serif" font-weight="bold">VVIP</text>
+        <!-- 切チェキ徽章 在胸前 -->
+        <ellipse cx="80" cy="120" rx="10" ry="10" fill="#ffe066" stroke="#c8860a" stroke-width="2"/>
+        <text x="76" y="124" font-size="8" fill="#c8860a" font-family="sans-serif" font-weight="bold">V</text>
+      </svg>`,
+
+      DQRX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#4a8fa5"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：自得其乐的笑 -->
+        <path d="M70,95 Q80,102 90,95" fill="none" stroke="#c0776a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 镰刀 in hand -->
+        <line x1="32" y1="50" x2="50" y2="98" stroke="#888" stroke-width="4" stroke-linecap="round"/>
+        <path d="M50,60 Q30,48 32,68" fill="#aaa" stroke="#888" stroke-width="2"/>
+        <ellipse cx="44" cy="98" rx="9" ry="7" fill="#f5c5a3"/>
+        <!-- 镰刀旁边的韭菜 -->
+        <text x="20" y="56" font-size="18">🌿</text>
+        <!-- 右手平举 大券 -->
+        <rect x="106" y="82" width="30" height="20" rx="3" fill="#ffe066" stroke="#f0c000" stroke-width="1.5"/>
+        <text x="110" y="96" font-size="7" fill="#c8860a" font-family="sans-serif" font-weight="bold">大券</text>
+        <ellipse cx="114" cy="80" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 头顶 打xox点 -->
+        <text x="60" y="45" font-size="10" fill="#c8860a" opacity="0.7">xoxoxo</text>
+      </svg>`,
+
+      DQKG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 运动服 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#e05c5c"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="69" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="93" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：大笑 hi -->
+        <path d="M67,94 Q80,107 93,94" fill="#f5a0a0" stroke="#c0776a" stroke-width="2"/>
+        <!-- 两手举荧光棒 带动节拍 -->
+        <rect x="24" y="54" width="8" height="32" rx="4" fill="#ffd93d"/>
+        <ellipse cx="28" cy="52" rx="10" ry="8" fill="#f5c5a3"/>
+        <rect x="128" y="54" width="8" height="32" rx="4" fill="#c77dff"/>
+        <ellipse cx="132" cy="52" rx="10" ry="8" fill="#f5c5a3"/>
+        <!-- 音符 -->
+        <text x="52" y="44" font-size="14" fill="#c8860a" opacity="0.8">♪</text>
+        <text x="98" y="42" font-size="12" fill="#c8860a" opacity="0.7">♫</text>
+        <!-- 汗水 表示很嗨 -->
+        <path d="M48,68 Q44,62 48,58" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M112,68 Q116,62 112,58" fill="none" stroke="#4a9eff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>`,
+
+      DQKX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 整洁简约 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#5d5d8a"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#9090c0"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="81" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：认真抿嘴 -->
+        <line x1="71" y1="95" x2="89" y2="95" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 双手鼓掌 -->
+        <ellipse cx="36" cy="100" rx="12" ry="9" fill="#f5c5a3" transform="rotate(-20,36,100)"/>
+        <ellipse cx="124" cy="100" rx="12" ry="9" fill="#f5c5a3" transform="rotate(20,124,100)"/>
+        <!-- 眼神聚焦 舞台方向 -->
+        <ellipse cx="67" cy="81" rx="4" ry="4" fill="#1a1a1a"/>
+        <ellipse cx="91" cy="81" rx="4" ry="4" fill="#1a1a1a"/>
+        <!-- 笔记本 记录演出 -->
+        <rect x="108" y="74" width="26" height="32" rx="3" fill="#fff" stroke="#e0d4bc" stroke-width="1.5"/>
+        <rect x="112" y="78" width="18" height="3" rx="1.5" fill="#e0d4bc"/>
+        <rect x="112" y="83" width="18" height="3" rx="1.5" fill="#e0d4bc"/>
+        <rect x="112" y="88" width="12" height="3" rx="1.5" fill="#e0d4bc"/>
+        <ellipse cx="116" cy="72" rx="9" ry="7" fill="#f5c5a3"/>
+      </svg>`,
+
+      // ── DD地藏系列 ──
+      DZRG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#7a5a9a"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 温柔笑 -->
+        <path d="M70,94 Q80,102 90,94" fill="none" stroke="#c0776a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 两手各拿一个团的周边 -->
+        <rect x="16" y="82" width="28" height="20" rx="3" fill="#ffe066" stroke="#f0c000" stroke-width="1.5"/>
+        <text x="20" y="96" font-size="7" fill="#c8860a" font-family="sans-serif">A团券</text>
+        <ellipse cx="30" cy="80" rx="9" ry="7" fill="#f5c5a3"/>
+        <rect x="116" y="82" width="28" height="20" rx="3" fill="#aed6f1" stroke="#5dade2" stroke-width="1.5"/>
+        <text x="119" y="96" font-size="7" fill="#2e86c1" font-family="sans-serif">B团券</text>
+        <ellipse cx="130" cy="80" rx="9" ry="7" fill="#f5c5a3"/>
+        <!-- 爱心散射 -->
+        <text x="66" y="47" font-size="12" fill="#e74c3c" opacity="0.7">♥</text>
+        <text x="82" y="44" font-size="9" fill="#e74c3c" opacity="0.6">♥</text>
+        <text x="54" y="54" font-size="8" fill="#e74c3c" opacity="0.5">♥</text>
+      </svg>`,
+
+      DZRX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#5a8a7a"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="82" rx="3" ry="3" fill="#1a1a1a"/>
+        <!-- 嘴：无奈苦笑 -->
+        <path d="M70,97 Q80,103 90,97" fill="none" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 汗水 -->
+        <path d="M56,70 Q52,64 55,60" fill="none" stroke="#4a9eff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M104,70 Q108,64 105,60" fill="none" stroke="#4a9eff" stroke-width="2" stroke-linecap="round"/>
+        <!-- 头顶压着一堆钞票 -->
+        <rect x="55" y="32" width="50" height="14" rx="4" fill="#85c17e"/>
+        <rect x="58" y="29" width="50" height="14" rx="4" fill="#a8d8a0"/>
+        <rect x="61" y="26" width="50" height="14" rx="4" fill="#c8e6c4"/>
+        <text x="70" y="39" font-size="8" fill="#2d7a2d" font-family="sans-serif" font-weight="bold">又买了</text>
+        <!-- 手软软垂着 -->
+        <ellipse cx="36" cy="100" rx="9" ry="7" fill="#f5c5a3"/>
+        <ellipse cx="124" cy="100" rx="9" ry="7" fill="#f5c5a3"/>
+      </svg>`,
+
+      DZKG: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 休闲 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#a08060"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#ff8fab"/>
+        <ellipse cx="80" cy="118" rx="8" ry="7" fill="#ffb3c6"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <rect x="58" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <rect x="82" y="74" width="18" height="14" rx="4" fill="none" stroke="#222" stroke-width="2.5"/>
+        <line x1="76" y1="81" x2="82" y2="81" stroke="#222" stroke-width="2"/>
+        <ellipse cx="67" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="81" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="81" rx="3.5" ry="2" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="81" rx="3.5" ry="2" fill="#1a1a1a"/>
+        <!-- 半闭眼懒洋洋 -->
+        <path d="M62,78 Q67,75 72,77" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M86,77 Q91,75 96,78" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- 嘴：随意微笑 -->
+        <path d="M71,95 Q80,102 89,95" fill="none" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 一杯奶茶 -->
+        <rect x="112" y="86" width="20" height="28" rx="4" fill="#d4a064"/>
+        <rect x="112" y="86" width="20" height="10" rx="4" fill="#e8c090"/>
+        <rect x="118" y="78" width="4" height="12" rx="2" fill="#888"/>
+        <!-- 手 -->
+        <ellipse cx="122" cy="84" rx="9" ry="7" fill="#f5c5a3"/>
+        <!-- 手机 另一手 -->
+        <rect x="26" y="80" width="20" height="32" rx="4" fill="#222"/>
+        <rect x="28" y="83" width="16" height="22" rx="2" fill="#3a3a5c"/>
+        <ellipse cx="36" cy="78" rx="9" ry="7" fill="#f5c5a3"/>
+        <!-- 思考泡 观望中 -->
+        <ellipse cx="106" cy="50" rx="24" ry="12" fill="white" stroke="#e0d4bc" stroke-width="1.5"/>
+        <text x="90" y="54" font-size="7.5" fill="#6b5535" font-family="sans-serif">在观望</text>
+        <circle cx="102" cy="62" r="2.5" fill="white" stroke="#e0d4bc" stroke-width="1"/>
+        <circle cx="107" cy="66" r="1.8" fill="white" stroke="#e0d4bc" stroke-width="1"/>
+      </svg>`,
+
+      DZKX: `<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="78" fill="#fff8ee" stroke="#e0d4bc" stroke-width="2"/>
+        <!-- 身体 - 暗黑系旁观者 -->
+        <ellipse cx="80" cy="128" rx="34" ry="24" fill="#2c2c2c"/>
+        <ellipse cx="80" cy="122" rx="14" ry="12" fill="#555"/>
+        <rect x="72" y="103" width="16" height="12" rx="4" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="78" rx="34" ry="32" fill="#f5c5a3"/>
+        <ellipse cx="80" cy="52" rx="34" ry="18" fill="#1a1a1a"/>
+        <ellipse cx="54" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <ellipse cx="106" cy="62" rx="10" ry="14" fill="#1a1a1a"/>
+        <path d="M58,55 Q65,44 80,50 Q95,44 102,55" fill="none" stroke="#1a1a1a" stroke-width="5" stroke-linecap="round"/>
+        <!-- 细框知识分子眼镜 -->
+        <rect x="58" y="74" width="18" height="13" rx="3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <rect x="82" y="74" width="18" height="13" rx="3" fill="none" stroke="#555" stroke-width="1.5"/>
+        <line x1="76" y1="80" x2="82" y2="80" stroke="#555" stroke-width="1.5"/>
+        <ellipse cx="67" cy="80" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="91" cy="80" rx="5" ry="5" fill="#fff"/>
+        <ellipse cx="68" cy="80" rx="2.5" ry="2.5" fill="#1a1a1a"/>
+        <ellipse cx="92" cy="80" rx="2.5" ry="2.5" fill="#1a1a1a"/>
+        <!-- 嘴：微微侧扬 旁观者笑 -->
+        <path d="M73,95 Q80,100 87,94" fill="none" stroke="#c0776a" stroke-width="2" stroke-linecap="round"/>
+        <!-- 靠墙 -->
+        <rect x="20" y="60" width="8" height="80" rx="2" fill="#d4c4b0"/>
+        <!-- 手插兜 -->
+        <path d="M48,115 Q55,105 64,110" fill="none" stroke="#f5c5a3" stroke-width="9" stroke-linecap="round"/>
+        <path d="M112,115 Q105,105 96,110" fill="none" stroke="#f5c5a3" stroke-width="9" stroke-linecap="round"/>
+        <!-- 头顶问号 观察者感 -->
+        <text x="56" y="47" font-size="10" fill="#888">WHO?</text>
+        <!-- 远处的舞台小光点 -->
+        <circle cx="140" cy="80" r="3" fill="#ffd93d" opacity="0.8"/>
+        <circle cx="148" cy="72" r="2" fill="#ff6b6b" opacity="0.6"/>
+        <circle cx="148" cy="88" r="2" fill="#6bcb77" opacity="0.6"/>
+      </svg>`,
+    };
+
+    function getIllustration(typeCode) {
+      return ILLUSTRATIONS[typeCode] || ILLUSTRATIONS['SZKX'];
+    }
+  </script>
+</body>
+</html>
